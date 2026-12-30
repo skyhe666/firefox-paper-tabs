@@ -1,5 +1,9 @@
 # 留页 · ChatGPT 回答摘录
 
+[![插件版本](https://img.shields.io/github/manifest-json/v/skyhe666/firefox-paper-tabs?label=version)](manifest.json)
+[![Chrome 121+](https://img.shields.io/badge/Chrome-121%2B-137333?logo=googlechrome&logoColor=white)](#安装试用)
+[![Firefox 142+](https://img.shields.io/badge/Firefox-142%2B-C24914?logo=firefoxbrowser&logoColor=white)](#安装试用)
+
 留页是一个支持 Firefox 和 Chrome 的浏览器扩展。在 ChatGPT 对话里遇到值得反复参考的回答，可以把整条回答或选中的段落存进摘录库。改论文时，可以一边看原对话，一边在浮窗里翻回之前的建议，也可以把某条摘录单独打开成标签页。
 
 ![留页浮窗展示 ChatGPT 示例回答、摘录正文与随手笔记](docs/screenshot.png)
