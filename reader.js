@@ -1,4 +1,5 @@
 /* global LiUyeSnapshot */
+const liuyeBrowser = globalThis.browser ?? globalThis.chrome;
 const byId = id => document.getElementById(id);
 const extractID = new URL(location.href).searchParams.get("id");
 const isFloating = window.top !== window;
@@ -65,7 +66,7 @@ function renderLibrary() {
 }
 
 async function loadLibrary() {
-  const stored = await browser.storage.local.get(null);
+  const stored = await liuyeBrowser.storage.local.get(null);
   records = Object.entries(stored)
     .filter(([key, value]) => key.startsWith(storagePrefix) && value?.id)
     .map(([, value]) => value)
@@ -88,7 +89,7 @@ function report(message) {
 }
 
 async function changeRecord(type, fields = {}) {
-  const response = await browser.runtime.sendMessage({ type, id: record.id, ...fields });
+  const response = await liuyeBrowser.runtime.sendMessage({ type, id: record.id, ...fields });
   if (!response?.ok) throw new Error(response?.error || "操作失败，请重试。");
   return response.record;
 }
@@ -237,14 +238,14 @@ function bindEditor(key) {
   byId("save-edit").addEventListener("click", saveEditing);
   byId("cancel-edit").addEventListener("click", () => {
     finishEditing("已取消修改");
-    browser.storage.local.get(key).then(stored => {
+    liuyeBrowser.storage.local.get(key).then(stored => {
       if (!draft && stored[key]) {
         record = stored[key];
         renderReader(record);
       }
     }).catch(() => {});
   });
-  browser.storage.onChanged.addListener((changes, area) => {
+  liuyeBrowser.storage.onChanged.addListener((changes, area) => {
     if (draft || area !== "local" || !changes[key]) return;
     if (changes[key].newValue) {
       record = changes[key].newValue;
@@ -263,7 +264,7 @@ async function init() {
       await loadLibrary();
       byId("library").hidden = false;
       byId("search").addEventListener("input", renderLibrary);
-      browser.storage.onChanged.addListener((changes, area) => {
+      liuyeBrowser.storage.onChanged.addListener((changes, area) => {
         if (area === "local" && Object.keys(changes).some(key => key.startsWith(storagePrefix))) {
           loadLibrary().catch(() => showError("暂时无法更新摘录。"));
         }
@@ -273,7 +274,7 @@ async function init() {
 
     byId("back-to-library").hidden = false;
     const key = `${storagePrefix}${extractID}`;
-    record = (await browser.storage.local.get(key))[key];
+    record = (await liuyeBrowser.storage.local.get(key))[key];
     if (!record) {
       showError("这条摘录已删除或无法找到。");
       return;
@@ -299,8 +300,8 @@ async function init() {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         try {
-          const located = await browser.runtime.sendMessage({ type: "locate-source", source: record.source });
-          if (!located) await browser.tabs.create({ url: record.source });
+          const located = await liuyeBrowser.runtime.sendMessage({ type: "locate-source", source: record.source });
+          if (!located) await liuyeBrowser.tabs.create({ url: record.source });
         } catch {
           report("暂时无法打开原回答，请重试。");
         }

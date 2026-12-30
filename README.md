@@ -1,6 +1,8 @@
-# 留页 · Firefox 回答摘录
+# 留页 · ChatGPT 回答摘录
 
-留页是一个 Firefox 扩展。在 ChatGPT 对话里遇到值得反复参考的回答，可以把整条回答或选中的段落存进摘录库。改论文时，可以一边看原对话，一边在浮窗里翻回之前的建议，也可以把某条摘录单独打开成标签页。
+留页是一个支持 Firefox 和 Chrome 的浏览器扩展。在 ChatGPT 对话里遇到值得反复参考的回答，可以把整条回答或选中的段落存进摘录库。改论文时，可以一边看原对话，一边在浮窗里翻回之前的建议，也可以把某条摘录单独打开成标签页。
+
+![留页浮窗展示 ChatGPT 示例回答、摘录正文与随手笔记](docs/screenshot.png)
 
 ## 主要功能
 
@@ -11,19 +13,17 @@
 
 ## 安装试用
 
-需要 **Firefox 142 或更新版本**。
+在 GitHub 仓库点 **Code → Download ZIP** 并解压，也可以克隆仓库。两个浏览器都使用这份源码。
 
-1. 在 GitHub 仓库点 **Code → Download ZIP** 并解压，也可以克隆仓库。
-2. 在 Firefox 打开 `about:debugging#/runtime/this-firefox`。
-3. 点「临时载入附加组件」，选择解压目录里的 [manifest.json](manifest.json)。
-4. 打开或刷新 [ChatGPT](https://chatgpt.com/) 对话。在回答下方点「提取到浮窗」。如果先选中回答里的内容，按钮会变成「提取选中段落」。
+- **Chrome 121 或更新版本** · 打开 `chrome://extensions`，开启「开发者模式」，点「加载已解压的扩展程序」，选择包含 [manifest.json](manifest.json) 的整个目录。
+- **Firefox 142 或更新版本** · 打开 `about:debugging#/runtime/this-firefox`，点「临时载入附加组件」，选择 [manifest.json](manifest.json)。
 
-要回看旧摘录，从 Firefox 工具栏的扩展菜单打开「留页 · 回答摘录」。点「在标签页打开」可以把当前摘录留在单独一页。
+打开或刷新 [ChatGPT](https://chatgpt.com/) 对话。在回答下方点「提取到浮窗」。如果先选中回答里的内容，按钮会变成「提取选中段落」。要回看旧摘录，从浏览器工具栏的扩展菜单打开「留页 · 回答摘录」。点「在标签页打开」可以把当前摘录留在单独一页。
 
 临时加载的扩展会在 Firefox 重启时卸载。日常使用可以安装经 Mozilla 签名的 `.xpi`，本仓库提供用于开发和试用的源码。
 
 ## 数据和支持范围
 
-摘录、笔记及原对话链接保存在当前 Firefox 配置的扩展本地存储中。扩展仅在 ChatGPT 网页版插入摘录入口。需要联网加载的图片会略过，有替代文字时会保留相应文字。
+摘录、笔记及原对话链接保存在当前浏览器配置的扩展本地存储中。Chrome 和 Firefox 各自保存摘录。扩展仅在 ChatGPT 网页版插入摘录入口。需要联网加载的图片会略过，有替代文字时会保留相应文字。
 
 源码可直接加载。摘录采集与内容整理在 [capture.js](capture.js) 和 [snapshot.js](snapshot.js)，浮窗在 [floating.js](floating.js)，独立阅读页在 [reader.html](reader.html)。

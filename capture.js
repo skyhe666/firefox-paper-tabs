@@ -1,4 +1,4 @@
-/* global LiUyeSnapshot, LiUyeFloat */
+/* global LiUyeSnapshot, LiUyeFloat, liuyeBrowser */
 (() => {
   const assistantSelector = '[data-chatgpt-assistant-response], [data-message-author-role="assistant"]';
   const contentSelector = "[data-response-body], .markdown, [data-message-content]";
@@ -64,7 +64,7 @@
     button.textContent = "正在保存…";
 
     try {
-      const response = await browser.runtime.sendMessage({
+      const response = await liuyeBrowser.runtime.sendMessage({
         type: "save-extract",
         extract: {
           title: title.length > 66 ? `${title.slice(0, 65)}…` : title,
@@ -127,10 +127,11 @@
     if (id && id !== focusedMessage && highlightSource(id)) focusedMessage = id;
   }
 
-  browser.runtime.onMessage.addListener(message => {
+  liuyeBrowser.runtime.onMessage.addListener((message, sender, respond) => {
     if (message?.type === "show-library") {
       LiUyeFloat.show();
-      return Promise.resolve(true);
+      respond(true);
+      return;
     }
     if (message?.type !== "locate-source-in-chat") return undefined;
     try {
@@ -138,11 +139,11 @@
       const id = source.hash.match(/^#liuye=([A-Za-z0-9_-]{1,128})$/)?.[1];
       const samePage = source.origin === location.origin && source.pathname === location.pathname
         && source.search === location.search;
-      if (!id || !samePage || !highlightSource(id)) return Promise.resolve(false);
-      LiUyeFloat.minimize();
-      return Promise.resolve(true);
+      const located = Boolean(id && samePage && highlightSource(id));
+      if (located) LiUyeFloat.minimize();
+      respond(located);
     } catch {
-      return Promise.resolve(false);
+      respond(false);
     }
   });
 

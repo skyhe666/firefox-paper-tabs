@@ -1,3 +1,4 @@
+const liuyeBrowser = globalThis.browser ?? globalThis.chrome;
 const LiUyeFloat = (() => {
   document.querySelector("body > .liuye-float[popover]")?.remove();
   let panel;
@@ -78,13 +79,14 @@ const LiUyeFloat = (() => {
     frame = document.createElement("iframe");
     frame.title = "留页摘录阅读区";
     frame.referrerPolicy = "no-referrer";
+    frame.allow = "clipboard-write";
     panel.append(toolbar, frame);
     document.body.append(panel);
   }
 
   function show(id) {
     if (!panel?.isConnected) buildPanel();
-    const url = new URL(browser.runtime.getURL("reader.html"));
+    const url = new URL(liuyeBrowser.runtime.getURL("reader.html"));
     if (id) url.searchParams.set("id", id);
     frame.src = url.href;
     if (!panel.matches(":popover-open")) panel.showPopover();

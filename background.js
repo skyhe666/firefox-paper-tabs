@@ -1,22 +1,30 @@
-const readerURL = browser.runtime.getURL("reader.html");
+const liuyeBrowser = globalThis.browser ?? globalThis.chrome;
+const readerURL = liuyeBrowser.runtime.getURL("reader.html");
 const allowedHosts = new Set(["chatgpt.com", "chat.openai.com"]);
 let pendingExtractChange = Promise.resolve();
 
-browser.action.onClicked.addListener(async tab => {
+liuyeBrowser.action.onClicked.addListener(async tab => {
   try {
-    const shown = await browser.tabs.sendMessage(tab.id, { type: "show-library" });
+    const shown = await liuyeBrowser.tabs.sendMessage(tab.id, { type: "show-library" });
     if (shown) return;
   } catch {
     // The toolbar still opens the library on pages outside ChatGPT.
   }
-  await browser.tabs.create({ url: readerURL });
+  await liuyeBrowser.tabs.create({ url: readerURL });
 });
 
-browser.runtime.onMessage.addListener((message, sender) => {
+liuyeBrowser.runtime.onMessage.addListener((message, sender, respond) => {
+  const result = handleMessage(message, sender);
+  if (!result) return undefined;
+  result.then(respond, () => respond({ ok: false, error: "无法处理请求，请重试。" }));
+  return true;
+});
+
+function handleMessage(message, sender) {
   if (message?.type === "save-extract") return saveExtract(message.extract, sender);
   if (sender.url?.split("?")[0] !== readerURL) return undefined;
   if (message?.type === "locate-source" && sender.tab?.id != null) {
-    return browser.tabs.sendMessage(sender.tab.id, {
+    return liuyeBrowser.tabs.sendMessage(sender.tab.id, {
       type: "locate-source-in-chat",
       source: message.source
     }).catch(() => false);
@@ -27,7 +35,7 @@ browser.runtime.onMessage.addListener((message, sender) => {
     return result;
   }
   return undefined;
-});
+}
 
 async function changeExtract(message) {
   try {
@@ -35,11 +43,11 @@ async function changeExtract(message) {
       throw new Error("找不到这条摘录。");
     }
     const key = `extract:${message.id}`;
-    const current = (await browser.storage.local.get(key))[key];
+    const current = (await liuyeBrowser.storage.local.get(key))[key];
     if (!current) throw new Error("这条摘录可能已在别处删除。");
 
     if (message.type === "remove-extract") {
-      await browser.storage.local.remove(key);
+      await liuyeBrowser.storage.local.remove(key);
       return { ok: true };
     }
 
@@ -66,7 +74,7 @@ async function changeExtract(message) {
       };
     }
     const record = { ...current, ...update };
-    await browser.storage.local.set({ [key]: record });
+    await liuyeBrowser.storage.local.set({ [key]: record });
     return { ok: true, record };
   } catch (error) {
     return { ok: false, error: error.message || "保存失败，请重试。" };
@@ -103,7 +111,7 @@ async function saveExtract(extract, sender) {
       createdAt: Date.now()
     };
 
-    await browser.storage.local.set({ [`extract:${id}`]: record });
+    await liuyeBrowser.storage.local.set({ [`extract:${id}`]: record });
     return { ok: true, id };
   } catch (error) {
     return { ok: false, error: error.message || "保存失败，请重试。" };
