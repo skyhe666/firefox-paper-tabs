@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>留页</title>
+  <link rel="icon" href="icon-48.png">
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="snapshot.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="reader.html"><img src="icon-48.png" alt=""><span>留页</span></a>
+      <a id="back-to-library" class="top-link" href="reader.html" hidden>全部摘录 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section id="library" class="library" hidden>
+      <div class="library-heading">
+        <div><h1>我的摘录</h1><p id="count" class="meta"></p></div>
+        <label class="search"><span class="sr-only">搜索摘录</span>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search" type="search" placeholder="搜索标题、正文或笔记">
+        </label>
+      </div>
+      <div id="cards" class="cards"></div>
+      <div id="library-empty" class="empty" hidden></div>
+    </section>
+    <section id="reader" class="reader" hidden>
+      <header class="reader-heading">
+        <div class="reader-eyebrow">
+          <span id="kind" class="kind"></span>
+          <time id="saved"></time>
+        </div>
+        <h1 id="title"></h1>
+        <p id="conversation" class="meta"></p>
+        <div id="reader-actions" class="reader-actions">
+          <button id="edit" class="button primary" type="button">编辑</button>
+          <a id="source" class="button" target="_blank" rel="noopener noreferrer">打开原对话 <span aria-hidden="true">↗</span></a>
+          <button id="copy" class="button" type="button">复制正文</button>
+          <a id="open-tab" class="button" target="_blank" rel="noopener" hidden>在标签页打开 <span aria-hidden="true">↗</span></a>
+          <details class="more">
+            <summary class="button" aria-label="更多操作">···</summary>
+            <div class="menu">
+              <button id="rename" type="button">重命名</button>
+              <button id="remove" type="button">删除摘录</button>
+            </div>
+          </details>
+          <span role="status" id="status" class="status"></span>
+        </div>
+        <div id="edit-actions" class="reader-actions" hidden>
+          <button id="save-edit" class="button primary" type="button">保存</button>
+          <button id="cancel-edit" class="button" type="button">取消</button>
+          <button id="restore-original" class="button" type="button" hidden>恢复原文</button>
+          <span id="edit-status" role="status" class="status"></span>
+        </div>
+      </header>
+      <section id="notes" class="notes" aria-labelledby="note-label" hidden>
+        <h2 id="note-label">我的笔记</h2>
+        <p id="note-text"></p>
+        <textarea id="note-input" aria-labelledby="note-label" rows="3" placeholder="写下自己的想法、改法或要补的数据" hidden></textarea>
+      </section>
+      <h2 id="body-label" class="editor-label" hidden>摘录正文</h2>
+      <article id="body" class="prose" aria-label="摘录正文"></article>
+    </section>
+    <p id="error" class="empty" hidden></p>
+  </main>
+  <dialog id="rename-dialog">
+    <form method="dialog">
+      <h2>重命名摘录</h2>
+      <label for="name-input" class="sr-only">摘录标题</label>
+      <input id="name-input" maxlength="120" required autofocus>
+      <div class="dialog-actions">
+        <button value="cancel" class="button" formnovalidate>取消</button>
+        <button value="save" class="button primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="remove-dialog" aria-labelledby="remove-title">
+    <form method="dialog">
+      <h2 id="remove-title">删除这条摘录？</h2>
+      <div class="dialog-actions">
+        <button value="cancel" class="button" autofocus>取消</button>
+        <button value="remove" class="button primary">删除</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

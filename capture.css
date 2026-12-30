@@ -1,0 +1,119 @@
+.liuye-capture {
+  display: flex;
+  margin-top: 0.55rem;
+}
+
+.liuye-capture > button {
+  appearance: none;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  background: transparent;
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.25;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.liuye-capture > button:not(:disabled):hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.liuye-capture > button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.liuye-origin {
+  outline: 2px solid #ba553b;
+  outline-offset: 5px;
+  border-radius: 4px;
+  scroll-margin-top: 6rem;
+}
+
+.liuye-float {
+  position: fixed;
+  inset: auto min(24px, 3vw) min(24px, 3vh) auto;
+  width: min(490px, calc(100vw - 20px));
+  height: min(690px, calc(100dvh - 42px), 78dvh);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e1d8cb;
+  border-radius: 13px;
+  background: #fffcf7;
+  color: #25231f;
+  box-shadow: 0 14px 42px rgb(61 42 25 / 22%);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+.liuye-float[popover]:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
+.liuye-float::backdrop { background: transparent; }
+
+.liuye-float-toolbar {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 8px 4px 12px;
+  border-bottom: 1px solid #e1d8cb;
+}
+
+.liuye-float-handle {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 0;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  font-weight: 700;
+}
+
+.liuye-float-handle:active { cursor: grabbing; }
+
+.liuye-float-toolbar button {
+  appearance: none;
+  min-width: 28px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.liuye-float-toolbar button:hover { background: #f4e4dc; }
+.liuye-float-toolbar button:focus-visible { outline: 2px solid #a24732; }
+
+.liuye-float iframe {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border: 0;
+  background: inherit;
+}
+
+.liuye-float.liuye-minimized { width: 152px; height: auto; }
+.liuye-minimized .liuye-float-toolbar { border-bottom: 0; }
+.liuye-minimized iframe, .liuye-minimized .liuye-float-library { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  .liuye-float {
+    border-color: #494039;
+    background: #282420;
+    color: #f1e7d9;
+    box-shadow: 0 14px 42px rgb(0 0 0 / 40%);
+  }
+  .liuye-float-toolbar { border-color: #494039; }
+  .liuye-float-toolbar button:hover { background: #49312a; }
+}

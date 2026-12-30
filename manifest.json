@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "留页 · 回答摘录",
+  "version": "0.2.1",
+  "description": "在 ChatGPT 对话里浮窗阅读重要回答，也可在独立标签页打开。",
+  "permissions": ["storage"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "paper-tabs-local@liuye",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "icons": { "48": "icon-48.png", "96": "icon-96.png" },
+  "action": {
+    "default_title": "打开留页摘录",
+    "default_icon": { "48": "icon-48.png", "96": "icon-96.png" }
+  },
+  "background": { "scripts": ["background.js"] },
+  "web_accessible_resources": [
+    {
+      "resources": ["reader.html"],
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["snapshot.js", "floating.js", "capture.js"],
+      "css": ["capture.css"]
+    }
+  ]
+}
